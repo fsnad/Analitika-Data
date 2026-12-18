@@ -1,0 +1,27 @@
+Nama,Definisi,Tipe,Satuan,Nilai_sah,Sumber,Waktu_tersedia,Peran
+CustomerID,Identitas unik pelanggan/kunjungan (kunci),integer,-,"654-2153, unik",Kaggle (data asli),Saat kunjungan,"ID; dipakai hanya untuk split (mod 5), bukan fitur"
+Age,Usia pelanggan,integer,tahun,18-69 (sah >=18),Kaggle,Saat kunjungan,Fitur
+Gender,Jenis kelamin,kategori,-,"Female, Male",Kaggle,Saat kunjungan,Fitur
+Income,Pendapatan tahunan pelanggan (mata uang tidak dinyatakan sumber; diasumsikan USD),integer,USD/tahun (asumsi),20.012-149.875,Kaggle,Saat kunjungan,Fitur
+VisitFrequency,Frekuensi kunjungan,kategori,-,"Daily, Weekly, Monthly, Rarely",Kaggle,Riwayat sebelum kunjungan,Fitur
+AverageSpend,Rata-rata pengeluaran per kunjungan (mata uang diasumsikan USD),desimal,USD (asumsi),"10,31-199,97",Kaggle,Riwayat sebelum kunjungan,Fitur
+PreferredCuisine,Masakan favorit,kategori,-,"American, Chinese, Indian, Italian, Mexican",Kaggle,Riwayat,Fitur
+TimeOfVisit,Waktu kunjungan,kategori,-,"Breakfast, Lunch, Dinner",Kaggle,Saat kunjungan,Fitur
+GroupSize,Jumlah orang dalam rombongan,integer,orang,1-9,Kaggle,Saat kunjungan,Fitur
+DiningOccasion,Jenis acara makan,kategori,-,"Casual, Business, Celebration",Kaggle,Saat kunjungan,Fitur
+MealType,Jenis layanan makan,kategori,-,"Dine-in, Takeaway",Kaggle,Saat kunjungan,Fitur
+OnlineReservation,Pelanggan memakai reservasi online,biner,-,"0,1",Kaggle,Sebelum kunjungan,Fitur
+DeliveryOrder,Pelanggan memakai layanan pesan-antar (definisi sumber tidak eksplisit; ditafsirkan sebagai riwayat penggunaan),biner,-,"0,1",Kaggle,Riwayat,Fitur
+LoyaltyProgramMember,Anggota program loyalitas,biner,-,"0,1",Kaggle,Sebelum kunjungan,Fitur
+WaitTime,Waktu tunggu pelanggan,desimal,menit,0-60,Kaggle,Saat duduk/dilayani,Fitur (KPI pendukung)
+ServiceRating,Rating layanan,integer,skala 1-5,1-5,Kaggle,SETELAH layanan,Diagnostik saja (bukan fitur; risiko kebocoran)
+FoodRating,Rating makanan,integer,skala 1-5,1-5,Kaggle,SETELAH layanan,Diagnostik saja
+AmbianceRating,Rating suasana,integer,skala 1-5,1-5,Kaggle,SETELAH layanan,Diagnostik saja
+HighSatisfaction,Penanda kepuasan tinggi dari sumber (aturan penurunan tidak dipublikasikan),biner,-,"0,1",Kaggle,SETELAH layanan,TARGET (kelas positif = 1)
+SpendPerPerson,AverageSpend / GroupSize,desimal,USD/orang,>0,Turunan kelompok,Saat kunjungan,Fitur turunan
+WaitCategory,"Kelompok waktu tunggu: 0-10,10-20,...,50-60 (batas bawah inklusif)",kategori,menit,6 kelas,Turunan kelompok,Saat kunjungan,EDA/segmen (bukan fitur model)
+AvgRating,Rata-rata 3 rating,desimal,skala 1-5,1-5,Turunan kelompok,SETELAH layanan,Diagnostik saja
+AgeGroup,"18-29,30-44,45-59,60+",kategori,tahun,4 kelas,Turunan kelompok,Saat kunjungan,EDA/segmen
+Flag_DineIn_Delivery,1 bila MealType=Dine-in dan DeliveryOrder=1 (inkonsistensi logika potensial),biner,-,"0,1",Turunan kelompok,-,Penanda kualitas data
+Cluster,"Klaster K-Means (k=3) dari Age, Income, AverageSpend, WaitTime, GroupSize",integer,-,"0,1,2",Turunan kelompok,-,Segmentasi deskriptif
+Split,latih/uji: uji bila CustomerID mod 5 = 0,kategori,-,"latih, uji",Turunan kelompok,-,Pembagian data

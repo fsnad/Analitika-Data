@@ -1,0 +1,11 @@
+No,Langkah,Baris_sebelum,Baris_sesudah,Tindakan,Temuan
+1,Muat data mentah,1500,1500,Salin apa adanya ke data_raw (tidak ditimpa),19 kolom; SHA-256 21cb7e96...ed9b
+2,Audit missing value,1500,1500,Tidak ada imputasi,0 sel kosong
+3,Audit duplikasi,1500,1500,Tidak ada penghapusan,ID ganda=0; baris ganda=0
+4,Audit rentang nilai,1500,1500,Tidak ada koreksi,"0 pelanggaran (usia>=18, uang>0, tunggu>=0, rating 1-5)"
+5,Audit konsistensi kategori,1500,1500,Tidak ada pemetaan ulang,Seluruh kategori konsisten (tanpa ejaan ganda)
+6,"Audit outlier (IQR 1,5x)",1500,1500,Tidak ada yang dihapus; nilai wajar secara konteks,"Age=0, Income=0, AverageSpend=0, WaitTime=0; SpendPerPerson=136 (rasio turunan, nilai sah, dipertahankan)"
+7,Audit inkonsistensi logika,1500,1500,"Ditandai (Flag_DineIn_Delivery), dipertahankan",315 baris Dine-in dengan DeliveryOrder=1; ditafsirkan riwayat pesan-antar
+8,Rekayasa fitur,1500,1500,"Tambah SpendPerPerson, WaitCategory, AvgRating, AgeGroup, Flag, Split, Cluster",8 kolom baru; 27 kolom total
+9,Pembagian data,1500,1200 latih + 300 uji,CustomerID mod 5 = 0 -> uji,"Positif latih 161 (13,4%); positif uji 40 (13,3%)"
+10,Scaler/encoding,-,-,Standardisasi (mean/SD) hanya dari data latih; one-hot (kategori pertama = referensi),Tidak ada pembelajaran parameter dari data uji
